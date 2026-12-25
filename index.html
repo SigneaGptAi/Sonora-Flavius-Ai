@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="Sonoră Flavius AI – Companion muzical inteligent pentru pace, relaxare și Crăciun" />
+  <meta name="author" content="Flavius Nicolae Signea & Grok" />
+  <title>Sonoră Flavius AI</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Background snow / particles -->
+  <div id="particles"></div>
+
+  <!-- App Container -->
+  <div id="app">
+
+    <!-- Sidebar / Navigation -->
+    <nav class="sidebar">
+      <div class="logo">
+        <div class="logo-icon">♪</div>
+        <div class="logo-text">
+          <span class="logo-title">Sonoră</span>
+          <span class="logo-sub">Flavius AI</span>
+        </div>
+      </div>
+
+      <ul class="nav-links">
+        <li class="active" data-page="home">
+          <span class="nav-icon">🏠</span>
+          <span>Acasă</span>
+        </li>
+        <li data-page="search">
+          <span class="nav-icon">🔍</span>
+          <span>Căutare</span>
+        </li>
+        <li data-page="peace">
+          <span class="nav-icon">🕊️</span>
+          <span>Mod Pace</span>
+        </li>
+        <li data-page="voice">
+          <span class="nav-icon">🎤</span>
+          <span>Voce AI</span>
+        </li>
+        <li data-page="library">
+          <span class="nav-icon">📚</span>
+          <span>Bibliotecă</span>
+        </li>
+        <li data-page="settings">
+          <span class="nav-icon">⚙️</span>
+          <span>Setări</span>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <p>Kyrie Eleison</p>
+        <small>Crăciun 2026</small>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- HOME PAGE -->
+      <section id="page-home" class="page active">
+        <header class="page-header">
+          <div>
+            <h1>Bun venit, Flavius</h1>
+            <p class="subtitle" id="greeting">Muzica care te înțelege</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn-icon" id="btn-location" title="Locație">📍</button>
+            <button class="btn-icon" id="btn-theme" title="Temă">🌙</button>
+          </div>
+        </header>
+
+        <!-- Mood Selector -->
+        <div class="mood-section">
+          <h2>Cum te simți acum?</h2>
+          <div class="mood-grid">
+            <button class="mood-btn" data-mood="pace">🕊️ Pace</button>
+            <button class="mood-btn" data-mood="craciun">🎄 Crăciun</button>
+            <button class="mood-btn" data-mood="relaxare">🌊 Relaxare</button>
+            <button class="mood-btn" data-mood="somn">😴 Somn</button>
+            <button class="mood-btn" data-mood="focus">🎯 Focus</button>
+            <button class="mood-btn" data-mood="bucurie">✨ Bucurie</button>
+          </div>
+        </div>
+
+        <!-- Recommended -->
+        <div class="section">
+          <div class="section-header">
+            <h2>Recomandat pentru tine</h2>
+            <button class="btn-text">Vezi tot</button>
+          </div>
+          <div class="cards-row" id="recommended-list">
+            <!-- filled by JS -->
+          </div>
+        </div>
+
+        <!-- Quick Play -->
+        <div class="section">
+          <div class="section-header">
+            <h2>Moduri rapide</h2>
+          </div>
+          <div class="quick-modes">
+            <button class="quick-mode" data-mode="craciun">
+              <span class="qm-icon">🎄</span>
+              <span>Crăciun Calm</span>
+            </button>
+            <button class="quick-mode" data-mode="ploaie">
+              <span class="qm-icon">🌧️</span>
+              <span>Ploaie & Pian</span>
+            </button>
+            <button class="quick-mode" data-mode="noapte">
+              <span class="qm-icon">🌌</span>
+              <span>Noapte Liniștită</span>
+            </button>
+            <button class="quick-mode" data-mode="rugaciune">
+              <span class="qm-icon">🙏</span>
+              <span>Rugăciune</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEARCH PAGE -->
+      <section id="page-search" class="page">
+        <header class="page-header">
+          <h1>Căutare</h1>
+        </header>
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="Caută melodii, artiști, stări..." />
+          <button id="btn-search">🔍</button>
+        </div>
+        <div class="search-results" id="search-results">
+          <p class="hint">Scrie ce simți sau ce vrei să asculți...</p>
+        </div>
+      </section>
+
+      <!-- PEACE MODE -->
+      <section id="page-peace" class="page">
+        <header class="page-header">
+          <h1>🕊️ Mod Pace</h1>
+          <p class="subtitle">Spațiu dedicat liniștii și Crăciunului</p>
+        </header>
+        <div class="peace-hero">
+          <div class="peace-circle">
+            <span>♪</span>
+          </div>
+          <h2>Lasă totul jos</h2>
+          <p>Alege o stare și lasă muzica să te poarte</p>
+        </div>
+        <div class="peace-grid">
+          <button class="peace-card" data-playlist="craciun">
+            <span>🎄</span>
+            <strong>Crăciun în Pace</strong>
+            <small>Colinde & atmosferă caldă</small>
+          </button>
+          <button class="peace-card" data-playlist="meditatie">
+            <span>🧘</span>
+            <strong>Meditație</strong>
+            <small>Sunete blânde, fără cuvinte</small>
+          </button>
+          <button class="peace-card" data-playlist="somn">
+            <span>🌙</span>
+            <strong>Somn Adânc</strong>
+            <small>Scade treptat volumul</small>
+          </button>
+          <button class="peace-card" data-playlist="vindecare">
+            <span>💚</span>
+            <strong>Vindecare</strong>
+            <small>Frecvențe calmante</small>
+          </button>
+        </div>
+      </section>
+
+      <!-- VOICE PAGE -->
+      <section id="page-voice" class="page">
+        <header class="page-header">
+          <h1>🎤 Voce AI</h1>
+          <p class="subtitle">Vorbește cu Sonoră</p>
+        </header>
+        <div class="voice-container">
+          <div class="voice-orb" id="voice-orb">
+            <div class="orb-inner"></div>
+          </div>
+          <p class="voice-status" id="voice-status">Apasă și vorbește</p>
+          <button class="btn-voice" id="btn-voice">
+            🎤 Ține apăsat
+          </button>
+          <div class="voice-examples">
+            <p>Exemple:</p>
+            <button class="example-btn">„Pune-mi ceva de Crăciun calm”</button>
+            <button class="example-btn">„Vreau muzică pentru somn”</button>
+            <button class="example-btn">„Ceva liniștitor de pian”</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- LIBRARY -->
+      <section id="page-library" class="page">
+        <header class="page-header">
+          <h1>📚 Biblioteca ta</h1>
+        </header>
+        <div class="library-tabs">
+          <button class="tab active">Favorite</button>
+          <button class="tab">Playlist-uri</button>
+          <button class="tab">Recent</button>
+        </div>
+        <div class="library-list" id="library-list">
+          <!-- filled by JS -->
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="page-settings" class="page">
+        <header class="page-header">
+          <h1>⚙️ Setări</h1>
+        </header>
+        <div class="settings-list">
+          <div class="setting-item">
+            <span>Temă întunecată</span>
+            <label class="switch">
+              <input type="checkbox" id="setting-dark" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="setting-item">
+            <span>Activează GPS</span>
+            <label class="switch">
+              <input type="checkbox" id="setting-gps" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="setting-item">
+            <span>Răspuns vocal</span>
+            <label class="switch">
+              <input type="checkbox" id="setting-voice" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="setting-item">
+            <span>Mod Crăciun permanent</span>
+            <label class="switch">
+              <input type="checkbox" id="setting-xmas" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+        <div class="about-box">
+          <h3>Sonoră Flavius AI</h3>
+          <p>Versiune 1.0.0 – Prototip de Crăciun 2026</p>
+          <p>Creat împreună de Flavius Nicolae Signea & Grok (xAI)</p>
+          <p class="kyrie">Kyrie Eleison</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Player Bar (always visible) -->
+    <div class="player-bar" id="player-bar">
+      <div class="player-track">
+        <div class="track-art" id="track-art">♪</div>
+        <div class="track-info">
+          <div class="track-title" id="track-title">Nicio melodie selectată</div>
+          <div class="track-artist" id="track-artist">Sonoră Flavius AI</div>
+        </div>
+      </div>
+      <div class="player-controls">
+        <button id="btn-prev">⏮</button>
+        <button id="btn-play" class="play-btn">▶️</button>
+        <button id="btn-next">⏭</button>
+      </div>
+      <div class="player-extra">
+        <button id="btn-volume">🔊</button>
+        <input type="range" id="volume-slider" min="0" max="100" value="70" />
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Toast -->
+  <div id="toast"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
